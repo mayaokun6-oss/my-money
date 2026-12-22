@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7dce7">
+<meta name="description" content="My Money — מנהלת הכספים האישית שלך">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Money | הכסף שלי</title>
+<style>
+:root{--pink:#d86d98;--pink2:#f7dce7;--pink3:#fff3f7;--ink:#49343e;--muted:#927d86;--line:#f0e2e8;--green:#43866a;--blue:#6685b7;--gold:#bd8a48;--bg:#fffafd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:520px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 16px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#f4bfd2,#d86d98);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 7px 18px #d86d9838}
+h1{font-size:22px;margin:0;letter-spacing:-.5px} .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.pill{background:var(--pink3);border:1px solid var(--line);color:var(--pink);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700}
+.hero{background:linear-gradient(135deg,#f9e3ec,#f5cbdc);border-radius:25px;padding:20px;color:#563c48;box-shadow:0 10px 25px #d86d981c}
+.hero-top{display:flex;justify-content:space-between;align-items:center;font-size:13px}.balance{font-size:34px;font-weight:800;margin:8px 0 3px;letter-spacing:-1px}.hero small{color:#896878}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:14px;box-shadow:0 5px 18px #7e45550a}
+.card .label{font-size:12px;color:var(--muted)}.amount{font-size:22px;font-weight:800;margin-top:7px}.ico{font-size:19px;margin-bottom:8px}
+.section{margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.section h2{font-size:16px;margin:0}.link{border:0;background:none;color:var(--pink);font-weight:700;font-size:12px}
+.goal{padding:14px;background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:9px}
+.goalrow{display:flex;justify-content:space-between;gap:10px;align-items:center}.goalname{font-weight:750;font-size:14px}.goalnums{font-size:12px;color:var(--muted);white-space:nowrap}
+.track{height:8px;background:#f5edf1;border-radius:20px;overflow:hidden;margin:11px 0 6px}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#e9a9c2,#d86d98)}
+.goalfoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.primary{border:0;background:var(--pink);color:white;padding:13px 16px;border-radius:15px;font-weight:750;box-shadow:0 7px 15px #d86d9830}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 13px;border-radius:13px;font-weight:650}
+.wide{width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfef2;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.navinner{width:min(520px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:transparent;color:#a18d96;padding:7px 2px;border-radius:13px;font-size:10px}.nav button b{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--pink);background:var(--pink3)}
+.page{display:none}.page.active{display:block}
+.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#dfa0b9;box-shadow:0 0 0 3px #f8e5ed}
+.formbox{background:white;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.split{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f5edf1;font-size:13px}.split:last-child{border:0}
+.note{background:var(--pink3);border:1px solid var(--line);padding:12px;border-radius:14px;font-size:12px;color:#896878;line-height:1.5}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13px}.listitem:last-child{border:0}
+.tag{font-size:10px;border-radius:99px;padding:4px 8px;background:#f7edf2;color:var(--muted)}
+.modalbg{position:fixed;inset:0;background:#33202b66;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modalbg.show{display:flex}.modal{background:var(--bg);border-radius:24px 24px 18px 18px;padding:20px;width:min(520px,100%);max-height:88dvh;overflow:auto}.modal h2{margin:0 0 12px;font-size:18px}.actions{display:flex;gap:8px;margin-top:16px}.actions>*{flex:1}
+.smallmuted{font-size:11px;color:var(--muted);line-height:1.5}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+@media(min-width:600px){body{padding:20px 0}.app{min-height:calc(100dvh - 40px);border:1px solid var(--line);border-radius:28px;background:var(--bg);box-shadow:0 15px 50px #55334412}.nav{position:sticky;bottom:0;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">♡</div><div><h1>My Money</h1><div class="sub">הכסף שלי, בדרך שלי</div></div></div><span class="pill">ניהול חכם ✨</span></header>
+
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="hero-top"><span>הכסף שלך בכל הקופות</span><span>✦</span></div>
+    <div class="balance" id="totalBalance">₪2,170</div>
+    <small>סך היתרות שלך באפליקציה</small>
+  </section>
+  <div class="grid">
+    <div class="card"><div class="ico">🏦</div><div class="label">עובר ושב</div><div class="amount" id="bankBalance">₪1,000</div><div class="smallmuted">מינימום רצוי: ₪1,000</div></div>
+    <div class="card"><div class="ico">📱</div><div class="label">יעד פעיל – אייפון</div><div class="amount" id="goalBalance">₪585</div><div class="smallmuted" id="goalSub">מתוך ₪5,400</div></div>
+    <div class="card"><div class="ico">🐷</div><div class="label">חיסכון כללי</div><div class="amount" id="savingsBalance">₪351</div></div>
+    <div class="card"><div class="ico">🛍️</div><div class="label">לבזבוזים</div><div class="amount" id="spendingBalance">₪234</div></div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>היעדים שלי</h2><button class="link" onclick="openGoalModal()">＋ הוספת יעד</button></div>
+    <div id="goalsList"></div>
+  </section>
+  <section class="section">
+    <button class="primary wide" onclick="showPage('add')">＋ הוספת משמרת חדשה</button>
+  </section>
+  <section class="section"><div class="note">טיפ קטן: אחרי כל משמרת הזיני את הסכום שקיבלת. האפליקציה תשלים קודם את העו״ש עד למינימום שהגדרת, ואת היתרה תחלק לפי המטרות שלך.</div></section>
+</main>
+
+<main id="add" class="page">
+  <div class="section-head"><h2>הוספת משמרת</h2><span class="tag">הכנסה במזומן</span></div>
+  <div class="formbox">
+    <div class="field"><label>כמה קיבלת בטיפים? (₪)</label><input id="shiftAmount" type="number" min="0" step="0.01" placeholder="לדוגמה: 389" inputmode="decimal"></div>
+    <div class="field"><label>הערה (לא חובה)</label><input id="shiftNote" maxlength="70" placeholder="לדוגמה: משמרת ערב"></div>
+    <div class="note" id="allocationPreview">הכניסי סכום כדי לראות איך הכסף יחולק.</div>
+    <button class="primary wide" style="margin-top:14px" onclick="addShift()">שמרי משמרת וחלקי כסף</button>
+  </div>
+  <section class="section"><h2>איך החלוקה עובדת?</h2><div class="formbox smallmuted">1. קודם משלימים את העו״ש עד למינימום שהגדרת.<br>2. היתרה מתחלקת בין היעדים הפעילים, החיסכון הכללי והבזבוזים.<br>3. כשיעד מגיע לסכום שלו, החלק שלו עובר לחיסכון הכללי.</div></section>
+</main>
+
+<main id="goals" class="page">
+  <div class="section-head"><h2>היעדים שלי</h2><button class="link" onclick="openGoalModal()">＋ יעד חדש</button></div>
+  <div id="allGoals"></div>
+  <div class="note">אפשר להוסיף כמה יעדים במקביל, לערוך אותם או לסמן יעד כהושלם. האחוזים יחושבו מחדש לפי היעדים הפעילים.</div>
+</main>
+
+<main id="history" class="page">
+  <div class="section-head"><h2>היסטוריית משמרות</h2><button class="link" onclick="exportData()">ייצוא גיבוי</button></div>
+  <div class="formbox"><div id="historyList"></div></div>
+  <div class="smallmuted" style="margin-top:10px">המידע נשמר במכשיר ובדפדפן שבו פתחת את האפליקציה. מומלץ לייצא גיבוי מדי פעם.</div>
+</main>
+</div>
+
+<nav class="nav"><div class="navinner">
+<button class="active" data-page="home" onclick="showPage('home')"><b>⌂</b>בית</button>
+<button data-page="add" onclick="showPage('add')"><b>＋</b>משמרת</button>
+<button data-page="goals" onclick="showPage('goals')"><b>◎</b>יעדים</button>
+<button data-page="history" onclick="showPage('history')"><b>↻</b>היסטוריה</button>
+</div></nav>
+
+<div class="modalbg" id="goalModal"><div class="modal">
+<h2 id="goalModalTitle">הוספת יעד חיסכון</h2>
+<div class="field"><label>שם היעד</label><input id="goalName" placeholder="למשל: טיול"></div>
+<div class="field"><label>סכום היעד (₪)</label><input id="goalTarget" type="number" min="1" placeholder="לדוגמה: 3000"></div>
+<div class="field"><label>כמה כבר שמור ליעד? (₪)</label><input id="goalCurrent" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>אחוז מהיתרה אחרי השלמת העו״ש</label><input id="goalPercent" type="number" min="0" max="100" value="50"></div>
+<div class="actions"><button class="secondary" onclick="closeGoalModal()">ביטול</button><button class="primary" onclick="saveGoal()">שמירת יעד</button></div>
+</div></div>
+
+<div class="modalbg" id="settingsModal"><div class="modal">
+<h2>הגדרות הכסף שלי</h2>
+<div class="field"><label>מינימום בעובר ושב (₪)</label><input id="bankFloor" type="number" min="0"></div>
+<div class="field"><label>אחוז לחיסכון כללי כשיש יעדים פעילים (%)</label><input id="generalPercent" type="number" min="0" max="100"></div>
+<div class="field"><label>אחוז לבזבוזים (%)</label><input id="spendPercent" type="number" min="0" max="100"></div>
+<p class="smallmuted">אחוזי היעדים הפעילים + חיסכון כללי + בזבוזים צריכים להסתכם ב-100%.</p>
+<div class="actions"><button class="secondary" onclick="closeSettings()">ביטול</button><button class="primary" onclick="saveSettings()">שמירה</button></div>
+</div></div>
+
+<script>
+const KEY='mymoney_v1';
+const defaults={
+ bank:1000, bankFloor:1000, savings:351, spending:234,
+ generalPercent:30, spendPercent:20,
+ goals:[{id:'phone',name:'אייפון 18 פרו',target:5400,current:585,percent:50,active:true}],
+ shifts:[], setupDone:true
+};
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x?{...defaults,...x}:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function money(n){return '₪'+Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2})}
+function total(){return state.bank+state.savings+state.spending+state.goals.reduce((a,g)=>a+g.current,0)}
+function activeGoals(){return state.goals.filter(g=>g.active && g.current<g.target)}
+function pctSum(){return activeGoals().reduce((a,g)=>a+Number(g.percent||0),0)+Number(state.generalPercent)+Number(state.spendPercent)}
+function render(){
+ document.getElementById('totalBalance').textContent=money(total());
+ document.getElementById('bankBalance').textContent=money(state.bank);
+ document.getElementById('savingsBalance').textContent=money(state.savings);
+ document.getElementById('spendingBalance').textContent=money(state.spending);
+ const g=activeGoals()[0];document.getElementById('goalBalance').textContent=g?money(g.current):money(state.goals.reduce((a,x)=>a+x.current,0));
+ document.getElementById('goalSub').textContent=g?`מתוך ${money(g.target)}`:'אין יעד פעיל כרגע';
+ const cards=state.goals.map(goalCard).join('')||'<div class="empty">עדיין אין יעדים. אפשר להוסיף יעד חדש.</div>';
+ document.getElementById('goalsList').innerHTML=cards;
+ document.getElementById('allGoals').innerHTML=cards;
+ document.getElementById('historyList').innerHTML=state.shifts.length?state.shifts.slice().reverse().map(s=>`<div class="listitem"><div><b>${money(s.amount)}</b><div class="smallmuted">${esc(s.date)} · ${esc(s.note||'משמרת')}</div></div><span class="tag">נשמר</span></div>`).join(''):'<div class="empty">עוד לא הוספת משמרות.</div>';
+ preview();
+}
+function goalCard(g){let p=Math.min(100,g.target?g.current/g.target*100:0);return `<div class="goal"><div class="goalrow"><div class="goalname">${esc(g.name)} ${g.active?'':'<span class="tag">הושלם/מושהה</span>'}</div><div class="goalnums">${money(g.current)} / ${money(g.target)}</div></div><div class="track"><div class="fill" style="width:${p}%"></div></div><div class="goalfoot"><span>${p.toFixed(0)}% הושלמו</span><span>${g.active?'חלוקה: '+g.percent+'%':'לא משתתף בחלוקה'}</span></div><div style="display:flex;gap:7px;margin-top:10px"><button class="secondary" onclick="editGoal('${g.id}')">עריכה</button><button class="secondary" onclick="toggleGoal('${g.id}')">${g.active?'השהיה':'הפעלה'}</button><button class="secondary" onclick="deleteGoal('${g.id}')">מחיקה</button></div></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function preview(){
+ const v=Math.max(0,Number(document.getElementById('shiftAmount')?.value||0));
+ const el=document.getElementById('allocationPreview');if(!el)return;
+ const top=Math.min(v,Math.max(0,state.bankFloor-state.bank)),pool=v-top;
+ const gs=activeGoals(),sum=pctSum();
+ if(Math.abs(sum-100)>0.001){el.innerHTML=`<b>צריך לתקן את האחוזים:</b> כרגע הסכום הוא ${sum}%, והוא צריך להיות 100%.`;return}
+ let rows=`<div class="split"><span>השלמת עו״ש</span><b>${money(top)}</b></div>`;
+ gs.forEach(g=>rows+=`<div class="split"><span>${esc(g.name)} (${g.percent}%)</span><b>${money(pool*g.percent/100)}</b></div>`);
+ rows+=`<div class="split"><span>חיסכון כללי (${state.generalPercent}%)</span><b>${money(pool*state.generalPercent/100)}</b></div><div class="split"><span>לבזבוזים (${state.spendPercent}%)</span><b>${money(pool*state.spendPercent/100)}</b></div>`;
+ el.innerHTML=`<b>חלוקה משוערת של ${money(v)}</b>${rows}`;
+}
+function addShift(){
+ const amount=Number(document.getElementById('shiftAmount').value),note=document.getElementById('shiftNote').value.trim();
+ if(!amount||amount<=0){alert('הכניסי סכום גדול מאפס.');return}
+ if(Math.abs(pctSum()-100)>0.001){alert('האחוזים לא מסתכמים ל-100%. עדכני את ההגדרות או היעדים.');return}
+ const top=Math.min(amount,Math.max(0,state.bankFloor-state.bank)),pool=amount-top;
+ state.bank+=top;
+ activeGoals().forEach(g=>{const add=pool*g.percent/100,room=Math.max(0,g.target-g.current),actual=Math.min(add,room);g.current+=actual;state.savings+=add-actual});
+ state.savings+=pool*state.generalPercent/100;
+ state.spending+=pool*state.spendPercent/100;
+ state.shifts.push({amount,note,date:new Date().toLocaleString('he-IL')});
+ document.getElementById('shiftAmount').value='';document.getElementById('shiftNote').value='';
+ save();showPage('home');alert('המשמרת נשמרה והכסף חולק בהצלחה!');
+}
+let editing=null;
+function openGoalModal(){editing=null;document.getElementById('goalModalTitle').textContent='הוספת יעד חיסכון';['goalName','goalTarget','goalCurrent'].forEach(id=>document.getElementById(id).value='');document.getElementById('goalPercent').value='50';document.getElementById('goalModal').classList.add('show')}
+function closeGoalModal(){document.getElementById('goalModal').classList.remove('show')}
+function editGoal(id){const g=state.goals.find(x=>x.id===id);if(!g)return;editing=id;document.getElementById('goalModalTitle').textContent='עריכת יעד';document.getElementById('goalName').value=g.name;document.getElementById('goalTarget').value=g.target;document.getElementById('goalCurrent').value=g.current;document.getElementById('goalPercent').value=g.percent;document.getElementById('goalModal').classList.add('show')}
+function saveGoal(){
+ const name=document.getElementById('goalName').value.trim(),target=Number(document.getElementById('goalTarget').value),current=Number(document.getElementById('goalCurrent').value||0),percent=Number(document.getElementById('goalPercent').value||0);
+ if(!name||target<=0||current<0||percent<0||percent>100){alert('בדקי את פרטי היעד.');return}
+ if(editing){const g=state.goals.find(x=>x.id===editing);Object.assign(g,{name,target,current,percent,active:true})}
+ else state.goals.push({id:'g'+Date.now(),name,target,current,percent,active:true});
+ if(Math.abs(pctSum()-100)>0.001){closeGoalModal();save();alert('היעד נשמר, אבל שימי לב: אחוזי החלוקה כעת אינם מסתכמים ל-100%. עדכני אותם בהגדרות לפני הוספת משמרת.');return}
+ closeGoalModal();save();
+}
+function toggleGoal(id){const g=state.goals.find(x=>x.id===id);g.active=!g.active;save()}
+function deleteGoal(id){if(confirm('למחוק את היעד? הסכום שכבר נצבר יועבר לחיסכון הכללי.')){const i=state.goals.findIndex(x=>x.id===id);if(i>=0){state.savings+=state.goals[i].current;state.goals.splice(i,1)}save()}}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='add')preview();window.scrollTo(0,0)}
+function openSettings(){document.getElementById('bankFloor').value=state.bankFloor;document.getElementById('generalPercent').value=state.generalPercent;document.getElementById('spendPercent').value=state.spendPercent;document.getElementById('settingsModal').classList.add('show')}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('show')}
+function saveSettings(){const floor=Number(document.getElementById('bankFloor').value),gen=Number(document.getElementById('generalPercent').value),sp=Number(document.getElementById('spendPercent').value);if(floor<0||gen<0||sp<0||gen+sp+activeGoals().reduce((a,g)=>a+g.percent,0)!==100){alert('האחוזים צריכים להסתכם בדיוק ל-100%.');return}state.bankFloor=floor;state.generalPercent=gen;state.spendPercent=sp;closeSettings();save()}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-money-backup.json';a.click();URL.revokeObjectURL(url)}
+document.getElementById('shiftAmount').addEventListener('input',preview);
+document.querySelector('header').addEventListener('dblclick',openSettings);
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
